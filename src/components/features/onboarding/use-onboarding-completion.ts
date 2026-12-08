@@ -1,4 +1,5 @@
 import React from "react";
+import { isCortexHostMode } from "#/utils/cortex-host-mode";
 
 /**
  * localStorage key persisting whether the welcome onboarding flow has
@@ -8,6 +9,7 @@ import React from "react";
 export const ONBOARDING_COMPLETED_STORAGE_KEY = "openhands-onboarded";
 
 function readCompletedFromStorage(): boolean {
+  if (isCortexHostMode()) return true;
   if (typeof window === "undefined") return true;
   try {
     return (
